@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graphic Design Showcase</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>My Gallery</h1>
+        <button id="login-btn">Login</button>
+        <img id="profile-pic-btn" src="Default.PFP.jpg" alt="Profile" style="display:none; cursor:pointer; width:40px; height:40px; border-radius:50%;" />
+        <span id="user-greeting" style="display:none;"></span>
+    </header>
+    <nav>
+        <div class="nav-item">
+            <button class="nav-btn" id="shop-btn">Shop</button>
+            <div class="dropdown" id="shop-dropdown">
+                <a href="#">All</a>
+                <a href="#">Shopee</a>
+                <a href="#">Tiktok</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <button class="nav-btn" id="arts-btn">Arts</button>
+            <div class="dropdown" id="arts-dropdown">
+                <a href="#">All</a>
+                <a href="#">Arts by me</a>
+                <a href="#">Arts by friends</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <button class="nav-btn" id="projects-btn">Projects</button>
+            <div class="dropdown" id="projects-dropdown">
+                <a href="#">All</a>
+                <a href="#">Roblox</a>
+                <a href="#">Website</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="gallery">
+            <div class="gallery-item" data-category="shop shopee" data-title="Konu Mini Krunch">
+                <img src="Mini_Crunch.png" alt="Konu Mini Krunch" class="gallery-image" />
+                <div class="image-title">Konu Mini Krunch</div>
+            </div>
+            <!-- Add more images here as needed -->
+        </div>
+    </main>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="profile-container">
+                <h2>Profile Settings</h2>
+                <label>
+                    Name:
+                    <input type="text" id="profile-name" />
+                </label>
+                <input type="hidden" id="profile-pic-url" />
+                <label class="upload-label">
+                    Profile Picture Upload:
+                    <input type="file" id="profile-pic-upload" accept="image/*" />
+                </label>
+                <button id="save-profile-btn">Save</button>
+                <button id="logout-btn">Logout</button>
+                <button id="close-profile-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div id="login-view">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required />
+                    <input type="password" id="login-password" placeholder="Password" required />
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" id="show-register">Register here</a></p>
+            </div>
+            <div id="register-view" style="display:none;">
+                <h2>Register</h2>
+                <form id="register-form">
+                    <input type="text" id="register-username" placeholder="Username" required />
+                    <input type="email" id="register-email" placeholder="Email" required />
+                    <input type="password" id="register-password" placeholder="Password" required />
+                    <button type="submit">Register</button>
+                </form>
+                <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+            </div>
+            <button id="close-auth-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Modal for zoomed image -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <!-- Image view -->
+            <div id="image-view">
+                <img id="modal-image" src="" alt="Zoomed Design" />
+                <button id="details-button">See Details</button>
+                <button id="go-back-button" class="go-back-btn">Go Back</button>
+            </div>
+            <!-- Details view -->
+            <div id="details-view" style="display:none;">
+                <div class="details-container">
+                    <img id="modal-image-details" src="" alt="Product Image" />
+                    <div class="details-text">
+                        <h2 id="product-name"></h2>
+                        <p id="product-price"></p>
+                        <p id="product-description"></p>
+                        <button id="store-button">Go to Store</button>
+                    </div>
+                </div>
+                <button id="go-back-button-details" class="go-back-btn">Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
